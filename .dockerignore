@@ -1,0 +1,13 @@
+.env
+.env.*
+__pycache__
+*.pyc
+.git
+.gitignore
+venv
+.venv
+uv.lock
+pyproject.toml
+README.md
+.github
+*.md

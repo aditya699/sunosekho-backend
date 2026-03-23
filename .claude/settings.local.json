@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run python:*)",
+      "Bash(timeout 5 uv run:*)",
+      "Bash(dir:*)",
+      "Bash(findstr:*)",
+      "Bash(python:*)",
+      "Bash(uv add:*)",
+      "Bash(git config:*)",
+      "Bash(git rm:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git add:*)",
+      "Bash(curl -s -X POST http://localhost:8000/auth/request-otp -H \"Content-Type: application/json\" -d '{\"\"phone\"\": \"\"918010740750\"\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/api/v1/auth/request-otp -H \"Content-Type: application/json\" -d \"{\"\"phone\"\": \"\"918010740750\"\"}\")",
+      "Bash(curl -s -X POST http://localhost:8000/api/v1/auth/verify-otp -H \"Content-Type: application/json\" -d \"{\"\"phone\"\": \"\"918010740750\"\", \"\"otp\"\": \"\"123456\"\"}\")",
+      "Bash(curl -s -X POST http://localhost:8000/api/v1/auth/verify-otp -H \"Content-Type: application/json\" -d \"{\"\"phone\"\": \"\"918010740750\"\", \"\"otp\"\": \"\"999999\"\"}\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OWE4ZmI2MmI5ZDYwOGI5ZDIyZTIxMjgiLCJwaG9uZSI6IjkxODAxMDc0MDc1MCIsInR5cGUiOiJhY2Nlc3MiLCJleHAiOjE3NzUyNzQ1MTIsImlhdCI6MTc3MjY4MjUxMn0.-WAoTAP366awxDxNNNkxgkbPT1MDlcXL2x5gpN6yMJg\")",
+      "Bash(curl -s -X DELETE http://localhost:8000/api/v1/auth/delete-account -H \"Authorization: Bearer $TOKEN\")",
+      "Bash(curl -s -X GET http://localhost:8000/api/v1/auth/me -H \"Authorization: Bearer $TOKEN\")",
+      "Bash(curl -s -X DELETE http://localhost:8000/api/v1/auth/delete-account)"
+    ]
+  }
+}

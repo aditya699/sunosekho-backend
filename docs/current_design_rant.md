@@ -1,0 +1,9 @@
+1.As of today 09-02-2026, I think we have an issue with our current design. The way we have structured our codebase, this design assume it takes 3-4 min to generate a  podcasts since people will be using this is phone what would they kinda see is important in india people have ADHD hence they will switch to another app if they have to wait for 3-4 min. So we need to make sure that the user experience is smooth and even if they switch to another app they can come back and see the podcast is ready. So we need to make sure that we have a good notification system in place to notify the user when the podcast is ready. 
+
+2.Our current design couples the generation lifecycle to the HTTP request lifecycle. The work lives and dies with the connection. If the connection drops for ANY reason, all the work is lost (from the user's perspective), even though the backend may have completed it.
+
+3.What SHOULD happen:
+The HTTP request should just say "got it, here's your task ID" and return in <1 second. The actual work happens independently of the connection. The user can close the app, switch apps, lose internet — doesn't matter. When they come back, they check the task status and get their result.
+
+4.The issue is called long-running synchronous requests (or sometimes "blocking request-response"). The HTTP connection is held open for the entire duration of the work, making it fragile and coupling the user's experience to network reliability.
+The solution pattern is called background jobs (also known as async task processing, job queues, or task offloading). The idea is: accept the request fast, do the work in the background, let the client check back for results.
